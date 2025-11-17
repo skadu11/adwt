@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calendar Inputs</title>
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .form-container {
+      max-width: 600px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: #ffffff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container form-container">
+    <h2 class="text-center">Date and Time Inputs</h2>
+    <form>
+      <div class="form-group">
+        <label for="dateInput">Date:</label>
+        <input type="date" class="form-control" id="dateInput" name="dateInput">
+      </div>
+
+      <div class="form-group">
+        <label for="datetimeInput">Date and Time:</label>
+        <input type="datetime-local" class="form-control" id="datetimeInput" name="datetimeInput">
+      </div>
+
+      <div class="form-group">
+        <label for="monthInput">Month:</label>
+        <input type="month" class="form-control" id="monthInput" name="monthInput">
+      </div>
+
+      <div class="form-group">
+        <label for="timeInput">Time:</label>
+        <input type="time" class="form-control" id="timeInput" name="timeInput">
+      </div>
+
+      <div class="form-group">
+        <label for="weekInput">Week:</label>
+        <input type="week" class="form-control" id="weekInput" name="weekInput">
+      </div>
+
+      <div class="form-group text-center">
+        <button type="submit" class="btn btn-primary">Submit</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Information</title>
+  <style>
+    body {
+      display: flex;
+      height: 100vh;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    .frame {
+      border: 1px solid #ccc;
+      padding: 10px;
+    }
+    .frame1, .frame2, .frame3 {
+      flex: 1;
+    }
+    .frame1 {
+      background-color: #f1f1f1;
+      text-align: center;
+    }
+    .frame2 {
+      background-color: #e9e9e9;
+    }
+    .frame3 {
+      background-color: #ffffff;
+      overflow-y: auto;
+    }
+    .frame2 a {
+      display: block;
+      margin: 5px 0;
+      color: #007bff;
+      text-decoration: none;
+    }
+    .frame2 a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="frame frame1">
+    <h1>Company Name</h1>
+  </div>
+  <div class="frame frame2">
+    <h2>Departments</h2>
+    <a href="#" onclick="loadInfo('HR')">HR</a>
+    <a href="#" onclick="loadInfo('IT')">IT</a>
+    <a href="#" onclick="loadInfo('Marketing')">Marketing</a>
+  </div>
+  <div class="frame frame3" id="infoFrame">
+    <h2>Department Information</h2>
+    <p>Select a department to see the information here.</p>
+  </div>
+
+  <script>
+    function loadInfo(department) {
+      let infoFrame = document.getElementById('infoFrame');
+      let infoText = '';
+
+      switch (department) {
+        case 'HR':
+          infoText = '<h3>HR Department</h3><p>The HR department manages employee relations, recruitment, and benefits.</p>';
+          break;
+        case 'IT':
+          infoText = '<h3>IT Department</h3><p>The IT department handles all technology-related issues and infrastructure.</p>';
+          break;
+        case 'Marketing':
+          infoText = '<h3>Marketing Department</h3><p>The Marketing department focuses on promoting the company’s products and services.</p>';
+          break;
+        default:
+          infoText = '<p>Select a department to see the information here.</p>';
+          break;
+      }
+
+      infoFrame.innerHTML = infoText;
+    }
+  </script>
+</body>
+</html>

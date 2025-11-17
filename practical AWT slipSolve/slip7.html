@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Text Effect</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .text-3d {
+      font-size: 4rem;
+      font-weight: bold;
+      color: #333;
+      position: relative;
+      text-transform: uppercase;
+      transition: transform 0.3s ease;
+    }
+
+    .text-3d::before {
+      content: '3D Text';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      color: #999;
+      z-index: -1;
+      transform: translateZ(-1px);
+      transition: transform 0.3s ease;
+    }
+
+    .text-3d:hover {
+      color: #ff5722;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+      transform: rotateX(10deg) rotateY(10deg);
+    }
+  </style>
+</head>
+<body>
+  <div class="text-3d">3D Text</div>
+</body>
+</html>

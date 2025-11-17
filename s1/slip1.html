@@ -1,0 +1,115 @@
+
+<html>
+<head>
+ <h2 class="form-heading">Project Managment</h2>
+ 
+<style>
+ 
+ .form-heading 
+{
+   
+  font-size: 15pt;
+    
+  color: black;
+  
+  text-align: center;
+}
+ 
+ .form-container
+ {
+   
+    background-color: yellow;
+ 
+ }
+  
+.submit-button
+ {
+  
+     background-color: green;
+   
+     color: white;
+ 
+      width:70px;
+ }
+  
+.clear-button 
+{
+   
+   background-color: lightblue;
+    
+   color: white;
+ 
+    width:70px;
+ }
+
+</style> 
+
+
+</head>
+
+<form class="form-container">
+ 
+
+ 
+
+ <label for="project-name">Project Name:</label>
+ 
+
+ <input type="text" id="project-name" name="project-name"><br><br>
+ 
+
+ <label for="assign-to">Assign to:</label>
+ 
+
+ <input type="text" id="assign-to" name="assign-to"><br><br>
+ 
+
+ <label for="start-date">Start Date:</label>
+ 
+
+ <input type="date" id="start-date" name="start-date"><br><br>
+
+
+  <label for="end-date">End Date:</label>
+ 
+ <input type="date" id="end-date" name="end-date"><br><br>
+  
+
+<label for="priority">Priority:</label>
+ 
+
+ <input type="radio" id="high" name="priority" value="high">
+
+ 
+ <label for="high">High</label>
+ 
+
+ <input type="radio" id="average" name="priority" value="average">
+ 
+
+ <label for="average">Average</label>
+  
+
+
+<input type="radio" id="low" name="priority" value="low">
+ 
+
+ <label for="low">Low</label><br><br>
+ 
+
+ <label for="description">Description:</label>
+  
+
+<textarea id="description" name="description"></textarea><br><br>
+ 
+
+ <input type="submit" value="Submit" class="submit-button">
+ 
+
+ <input type="reset" value="Clear" class="clear-button">
+
+</form>
+
+</body>
+
+</html>

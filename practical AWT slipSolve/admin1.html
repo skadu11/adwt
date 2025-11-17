@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase Form</title>
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .form-container {
+      max-width: 1200px; /* Increased maximum width */
+      margin: 50px auto;
+      padding: 40px; /* Increased padding */
+      background-color: #ffffff;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1); /* Slightly larger shadow */
+      border-radius: 15px; /* Slightly larger border-radius */
+    }
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 40px; /* Increased margin-bottom */
+    }
+    .add-item-btn, .total-btn, .save-btn {
+      margin-bottom: 25px; /* Increased margin-bottom */
+    }
+    .form-row .col-0 {
+      flex: 0 0 auto;
+      width: 2%; /* Adjusted width to make room for a bit more space */
+      max-width: 2%;
+    }
+    .image-preview {
+      max-width: 100px; /* Fixed width for preview */
+      max-height: 100px; /* Fixed height for preview */
+      object-fit: cover; /* Ensure the image scales properly */
+      display: block; /* Ensure image is displayed as block */
+      margin-bottom: 10px; /* Space between image and input */
+    }
+  </style>
+</head>
+<body>
+  <div class="container form-container">
+    <h2>Items</h2>
+    <button type="button" class="btn btn-success add-item-btn">Add Item</button>
+    <form id="ItemForm" enctype="multipart/form-data">
+      <div id="itemRows">
+        <div class="form-row mb-3">
+
+          <div class="col">
+            <b><label for="itemImage">Image</label></b>
+          </div>
+
+          <div class="col">
+            <b><label for="itemName">Item Name</label></b>
+          </div>
+
+          <div class="col">
+            <b><label for="itemCategory">Category</label></b>
+          </div>
+
+          <div class="col">
+            <b><label for="itemDescription">Description</label></b>
+          </div>
+
+          <div class="col">
+            <b><label for="itemPrice">Price (Rs.)</label></b>
+          </div>
+
+          <div class="col">
+            <b><label for="itemDiscount">Discount (%)</label></b>
+          </div>
+
+          <div class="col-0">
+            <label>&nbsp;</label>
+          </div>
+        </div>
+        <div class="form-row mb-3 item-row">
+          <div class="col">
+            <img class="image-preview" src="" alt="Image preview" style="display: none;">
+            <input type="file" class="form-control" name="itemImage[]" accept="image/*" required onchange="previewImage(this)">
+            <div class="invalid-feedback">Please upload an item image.</div>
+          </div>
+
+          <div class="col">
+            <input type="text" class="form-control" name="itemName[]" placeholder="Enter item name" required>
+            <div class="invalid-feedback">Please enter an item name.</div>
+          </div>
+
+          <div class="col">
+            <select class="form-control" name="itemCategory[]" required>
+              <option value="">Select category</option>
+              <option value="Grocery">Grocery</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Applinces">Applinces</option>
+              <option value="Mobiles">Mobiles</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Home">Home</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Beauty & wellness">Beauty & wellness</option>
+              <option value="Toys,baby,books">Toys,baby,books</option>
+              <option value="Food &more">Food &more</option>
+              <option value="Sports hub">Sports hub</option>
+              <option value="Gift & cards">Gift & cards</option>
+            </select>
+
+            <div class="invalid-feedback">Please select a category.</div>
+          </div>
+
+          <div class="col">
+            <input type="text" class="form-control" name="itemDescription[]" placeholder="Enter description" required>
+            <div class="invalid-feedback">Please enter a description.</div>
+          </div>
+
+          <div class="col">
+            <input type="number" class="form-control" name="itemPrice[]" placeholder="Enter price" required>
+            <div class="invalid-feedback">Please enter a valid price (greater than 0).</div>
+          </div>
+
+          <div class="col">
+            <input type="number" class="form-control" name="itemDiscount[]" placeholder="Enter discount (%)" min="0" max="100">
+            <div class="invalid-feedback">Please enter a valid discount (0-100%).</div>
+          </div>
+
+          <div class="col-0">
+            <label>&nbsp;</label>
+          </div>
+        </div>
+      </div><br>
+      <button type="button" class="btn btn-secondary total-btn">Total</button>
+      <button type="submit" class="btn btn-success save-btn">Save</button>
+    </form>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script>
+    document.querySelector('.add-item-btn').addEventListener('click', function() {
+      const itemRow = document.querySelector('.item-row');
+      const newItemRow = itemRow.cloneNode(true);
+
+      const inputs = newItemRow.querySelectorAll('input, select');
+      inputs.forEach(input => {
+        if (input.type === 'file') {
+          input.value = '';  // Clear file input
+          input.nextElementSibling.src = ''; // Clear previous preview
+          input.nextElementSibling.style.display = 'none'; // Hide preview
+        } else {
+          input.value = '';
+        }
+      });
+
+      document.getElementById('itemRows').appendChild(newItemRow);
+    });
+
+    function previewImage(input) {
+      const file = input.files[0];
+      const preview = input.previousElementSibling; // Select the image preview element
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = 'block'; // Show preview
+        };
+        reader.readAsDataURL(file);
+      } else {
+        preview.src = '';
+        preview.style.display = 'none'; // Hide preview
+      }
+    }
+
+    document.getElementById('ItemForm').addEventListener('submit', function(event) {
+      let formIsValid = true;
+      const itemInputs = document.getElementsByName('itemName[]');
+      const descriptionInputs = document.getElementsByName('itemDescription[]');
+      const priceInputs = document.getElementsByName('itemPrice[]');
+      const categoryInputs = document.getElementsByName('itemCategory[]');
+      const discountInputs = document.getElementsByName('itemDiscount[]');
+      const imageInputs = document.getElementsByName('itemImage[]');
+
+      for (let i = 0; i < itemInputs.length; i++) {
+        if (itemInputs[i].value.trim() === '') {
+          itemInputs[i].classList.add('is-invalid');
+          formIsValid = false;
+        } else {
+          itemInputs[i].classList.remove('is-invalid');
+        }
+
+        if (descriptionInputs[i].value.trim() === '') {
+          descriptionInputs[i].classList.add('is-invalid');
+          formIsValid = false;
+        } else {
+          descriptionInputs[i].classList.remove('is-invalid');
+        }
+
+        if (priceInputs[i].value <= 0 || priceInputs[i].value === '') {
+          priceInputs[i].classList.add('is-invalid');
+          formIsValid = false;
+        } else {
+          priceInputs[i].classList.remove('is-invalid');
+        }
+
+        if (categoryInputs[i].value === '') {
+          categoryInputs[i].classList.add('is-invalid');
+          formIsValid = false;
+        } else {
+          categoryInputs[i].classList.remove('is-invalid');
+        }
+
+        if (discountInputs[i].value < 0 || discountInputs[i].value > 100) {
+          discountInputs[i].classList.add('is-invalid');
+          formIsValid = false;
+        } else {
+          discountInputs[i].classList.remove('is-invalid');
+        }
+
+        if (!imageInputs[i].files.length) {
+          imageInputs[i].classList.add('is-invalid');
+          formIsValid = false;
+        } else {
+          imageInputs[i].classList.remove('is-invalid');
+        }
+      }
+
+      if (!formIsValid) {
+        event.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>

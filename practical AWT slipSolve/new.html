@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase Form</title>
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .form-container {
+      max-width: 1200px;
+      margin: 50px auto;
+      padding: 40px;
+      background-color: #ffffff;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      border-radius: 15px;
+    }
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .add-item-btn, .total-btn, .save-btn {
+      margin-bottom: 25px;
+    }
+    .form-row .col-0 {
+      flex: 0 0 auto;
+      width: 2%;
+      max-width: 2%;
+    }
+    .image-preview {
+      width: 200px; /* Fixed size */
+      height: 200px; /* Fixed size */
+      object-fit: cover; /* Ensure image covers the area */
+      display: block;
+      margin-bottom: 10px;
+    }
+    .file-input-container {
+      position: relative;
+      overflow: hidden;
+      display: inline-block;
+    }
+    .file-input-container input[type="file"] {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .file-input-container .btn-custom-file {
+      display: inline-block;
+      padding: 6px 12px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.5;
+      text-align: center;
+      white-space: nowrap;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      color: #fff;
+      background-color: #007bff;
+      border-color: #007bff;
+    }
+    .file-input-container .btn-custom-file:hover {
+      background-color: #0056b3;
+      border-color: #004085;
+    }
+  </style>
+</head>
+<body>
+  <div class="container form-container">
+    <h2>Items</h2>
+    <button type="button" class="btn btn-success add-item-btn">Add Item</button>
+    <form id="ItemForm" enctype="multipart/form-data">
+      <div id="itemRows">
+        <div class="form-row mb-3">
+          <div class="col">
+            <b><label for="itemImage">Image</label></b>
+          </div>
+          <div class="col">
+            <b><label for="itemName">Item Name</label></b>
+          </div>
+          <div class="col">
+            <b><label for="itemCategory">Category</label></b>
+          </div>
+          <div class="col">
+            <b><label for="itemDescription">Description</label></b>
+          </div>
+          <div class="col">
+            <b><label for="itemPrice">Price (Rs.)</label></b>
+          </div>
+          <div class="col">
+            <b><label for="itemDiscount">Discount (%)</label></b>
+          </div>
+          <div class="col-0">
+            <label>&nbsp;</label>
+          </div>
+        </div>
+        <div class="form-row mb-3 item-row">
+          <div class="col file-input-container">
+            <img class="image-preview" src="" alt="Image preview" style="display: none;">
+            <label class="btn btn-custom-file">
+              Choose File
+              <input type="file" name="itemImage[]" accept="image/*" required onchange="previewImage(this)">
+            </label>
+            <div class="invalid-feedback">Please upload an item image.</div>
+          </div>
+          <div class="col">
+            <input type="text" class="form-control" name="itemName[]" placeholder="Enter item name" required>
+            <div class="invalid-feedback">Please enter an item name.</div>
+          </div>
+          <div class="col">
+            <select class="form-control" name="itemCategory[]" required>
+              <option value="">Select category</option>
+              <option value="Grocery">Grocery</option>
+              <option value="Fashion">Fashion</option>
+              <option value="Appliances">Appliances</option>
+              <option value="Mobiles">Mobiles</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Home">Home</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Beauty & wellness">Beauty & wellness</option>
+              <option value="Toys, baby, books">Toys, baby, books</option>
+              <option value="Food & more">Food & more</option>
+              <option value="Sports hub">Sports hub</option>
+              <option value="Gift & cards">Gift & cards</option>
+            </select>
+            <div class="invalid-feedback">Please select a category.</div>
+          </div>
+          <div class="col">
+            <input type="text" class="form-control" name="itemDescription[]" placeholder="Enter description" required>
+            <div class="invalid-feedback">Please enter a description.</div>
+          </div>
+          <div class="col">
+            <input type="number" class="form-control" name="itemPrice[]" placeholder="Enter price" required>
+            <div class="invalid-feedback">Please enter a valid price (greater than 0).</div>
+          </div>
+          <div class="col">
+            <input type="number" class="form-control" name="itemDiscount[]" placeholder="Enter discount (%)" min="0" max="100">
+            <div class="invalid-feedback">Please enter a valid discount (0-100%).</div>
+          </div>
+          <div class="col-0">
+            <label>&nbsp;</label>
+          </div>
+        </div>
+      </div><br>
+      <button type="button" class="btn btn-secondary total-btn">Total</button>
+      <button type="submit" class="btn btn-success save-btn">Save</button>
+    </form>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script>
+    document.querySelector('.add-item-btn').addEventListener('click', function() {
+      const itemRow = document.querySelector('.item-row');
+      const newItemRow = itemRow.cloneNode(true);
+
+      const inputs = newItemRow.querySelectorAll('input, select');
+      inputs.forEach(input => {
+        if (input.type === 'file') {
+          input.value = '';  // Clear file input
+          input.previousElementSibling.src = ''; // Clear previous preview
+          input.previousElementSibling.style.display = 'none'; // Hide preview
+        } else {
+          input.value = '';
+        }
+      });
+
+      document.getElementById('itemRows').appendChild(newItemRow);
+    });
+
+    function previewImage(input) {
+      const file = input.files[0];
+      const preview = input.previousElementSibling; // Select the image preview element
+
+      if (file) {
+        const reader = new FileReader();
+        reader
+        function previewImage(input) {
+  const file = input.files[0];
+  const preview = input.previousElementSibling; // Select the image preview element
+
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.src = e.target.result;
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        const size = 200; // Desired size for width and height
+        canvas.width = size;
+        canvas.height = size;
+
+        // Calculate aspect ratio to maintain image proportions
+        const aspectRatio = img.width / img.height;
+        if (img.width > img.height) {
+          ctx.drawImage(img, 0, 0, size, size / aspectRatio);
+        } else {
+          ctx.drawImage(img, 0, 0, size * aspectRatio, size);
+        }
+
+        preview.src = canvas.toDataURL(); // Convert to data URL
+        preview.style.display = 'block'; // Show preview
+      };
+    };
+    reader.readAsDataURL(file);
+  } else {
+    preview.src = '';
+    preview.style.display = 'none'; // Hide preview
+  }
+}
+</script>

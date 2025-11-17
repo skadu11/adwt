@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purchase Form</title>
+  <link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .form-container {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 30px;
+      background-color: #ffffff;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+    }
+    .form-container h2 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .add-item-btn {
+      margin-bottom: 20px;
+    }
+    .form-row .col-0 {
+      flex: 0 0 auto;
+      width: 1%;
+      max-width: 1%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container form-container">
+    <h2>Items</h2>
+    <button type="button" class="btn btn-primary add-item-btn">Add Item</button>
+    <form id="ItemForm">
+      <div id="itemRows">
+        <div class="form-row mb-3">
+          <div class="col">
+            <b><label for="item">Item</label></b>
+          </div>
+          <div class="col">
+            <b><label for="itemWeight">Weight (kg)</label></b>
+          </div>
+          <div class="col">
+            <b><label for="itemPrice">Price (Rs.)</label></b>
+          </div>
+          <div class="col-0">
+            <label>&nbsp;</label>
+          </div>
+        </div>
+        <div class="form-row mb-3 item-row">
+          <div class="col">
+            <input type="text" class="form-control" name="item[]" placeholder="Enter item" required>
+            <div class="invalid-feedback">Please enter an item.</div>
+          </div>
+          <div class="col">
+            <input type="text" class="form-control" name="itemWeight[]" placeholder="Enter weight" required>
+            <div class="invalid-feedback">Please enter a valid weight (greater than 0).</div>
+          </div>
+          <div class="col">
+            <input type="text" class="form-control" name="itemPrice[]" placeholder="Enter price" required>
+            <div class="invalid-feedback">Please enter a valid price (greater than 0).</div>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.16.0/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  <script>
+    document.querySelector('.add-item-btn').addEventListener('click', function() {
+      const itemRow = document.querySelector('.item-row');
+      const newItemRow = itemRow.cloneNode(true);
+
+      const inputs = newItemRow.querySelectorAll('input');
+      inputs.forEach(input => input.value = '');
+
+      document.getElementById('itemRows').appendChild(newItemRow);
+    });
+
+    document.getElementById('ItemForm').addEventListener('submit', function(event) {
+      let formIsValid = true;
+      const itemInputs = document.getElementsByName('item[]');
+      const weightInputs = document.getElementsByName('itemWeight[]');
+      const priceInputs = document.getElementsByName('itemPrice[]');
+
+      for (let i = 0; i < itemInputs.length; i++) {
+        if (itemInputs[i].value.trim() === '') {
+          itemInputs[i].classList.add('is-invalid');
+          formIsValid = false;
+        } else {
+          itemInputs[i].classList.remove('is-invalid');
+        }
+
+        if (weightInputs[i].value <= 0 || weightInputs[i].value === '') {
+          weightInputs[i].classList.add('is-invalid');
+          formIsValid = false;
+        } else {
+          weightInputs[i].classList.remove('is-invalid');
+        }
+
+        if (priceInputs[i].value <= 0 || priceInputs[i].value === '') {
+          priceInputs[i].classList.add('is-invalid');
+          formIsValid = false;
+        } else {
+          priceInputs[i].classList.remove('is-invalid');
+        }
+      }
+
+      if (!formIsValid) {
+        event.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>

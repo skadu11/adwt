@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Tiles with Rotation</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f0f0f0;
+    }
+
+    .image-container {
+      display: flex;
+      flex-wrap: wrap;
+      width: 80%;
+      max-width: 800px;
+      margin-bottom: 20px;
+    }
+
+    .image-tile {
+      width: 100px;
+      height: 100px;
+      overflow: hidden;
+      margin: 2px;
+    }
+
+    .image-tile img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.5s;
+    }
+
+    .rotate-clockwise {
+      transform: rotate(360deg);
+    }
+
+    .rotate-anticlockwise {
+      transform: rotate(-360deg);
+    }
+
+    .controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: background-color 0.3s;
+    }
+
+    .btn-clockwise {
+      background-color: #3498db;
+    }
+
+    .btn-anticlockwise {
+      background-color: #e74c3c;
+    }
+
+    .btn:hover {
+      background-color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+  <div class="image-container">
+    <div class="image-tile"><img src="https://via.placeholder.com/100" alt="Tile 1"></div>
+    <div class="image-tile"><img src="https://via.placeholder.com/100" alt="Tile 2"></div>
+    <div class="image-tile"><img src="https://via.placeholder.com/100" alt="Tile 3"></div>
+    <div class="image-tile"><img src="https://via.placeholder.com/100" alt="Tile 4"></div>
+    <!-- Add more tiles as needed -->
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-clockwise" onclick="rotate('clockwise')">Rotate Clockwise</button>
+    <button class="btn btn-anticlockwise" onclick="rotate('anticlockwise')">Rotate Anticlockwise</button>
+  </div>
+
+  <script>
+    function rotate(direction) {
+      const images = document.querySelectorAll('.image-tile img');
+      images.forEach(img => {
+        img.classList.remove('rotate-clockwise', 'rotate-anticlockwise');
+        if (direction === 'clockwise') {
+          img.classList.add('rotate-clockwise');
+        } else if (direction === 'anticlockwise') {
+          img.classList.add('rotate-anticlockwise');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

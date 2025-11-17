@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Text Effects</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    .text-container {
+      text-align: center;
+    }
+
+    .text-3d {
+      font-size: 4em;
+      font-weight: bold;
+      color: #3498db;
+      text-shadow: 3px 3px 5px rgba(0, 0, 0, 0.4),
+                   -1px -1px 3px rgba(255, 255, 255, 0.3);
+      transform: rotateX(10deg) rotateY(-10deg);
+      display: inline-block;
+      overflow: hidden;
+      padding: 20px;
+      background-color: #ecf0f1;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .text-3d span {
+      display: block;
+      overflow: hidden;
+      word-wrap: break-word;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="text-container">
+    <div class="text-3d">
+      <span>3D Text with Various Effects</span>
+    </div>
+  </div>
+</body>
+</html>

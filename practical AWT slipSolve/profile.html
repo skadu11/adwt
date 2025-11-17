@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Details</title>
+    <style>
+    /* Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #faf4f4;
+    color: #333;
+}
+
+.container {
+    width: 80%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 20px;
+    background-color: #8197ac;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.profile {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.profile-pic {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+.name {
+    font-size: 2em;
+    margin-bottom: 10px;
+}
+
+.title {
+    font-size: 1.2em;
+    color: #555;
+}
+
+.details h2 {
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.details p {
+    line-height: 1.6;
+}
+
+.details ul {
+    list-style-type: none;
+}
+
+.details ul li {
+    margin-bottom: 10px;
+}
+
+.details a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.details a:hover {
+    text-decoration: underline;
+}
+</style>
+</head>
+<body>
+    <div class="container">
+        <div class="profile">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKkAAACUCAMAAADf7/luAAAAY1BMVEX///8AAAD29vb7+/vr6+vg4ODAwMDZ2dnk5OTx8fFubm4qKippaWlVVVVISEgzMzM9PT2VlZXOzs51dXWfn59eXl7IyMiKiopNTU1kZGR7e3shISGDg4O5ubkTExOoqKgaGhpuJNNZAAAHfElEQVR4nNVc6aJzOhStmToUVVOLvv9TfhJDQhQZNveun+eUriZ73tm53eRhtr62jthT8HplMNroB88OYXY1PYLk13oOaK8mOMCqtnl2qIyrSSLYGxs/4e9qlrebt7+gPdWrV9UpjhHtBOBaovX3KFFNSy/kaaTHeXbI68y5yLYeFFEK31ecnM9Tf3ETxQizk5XLPaxLDO7umUT1hzBRTXuc6F+dHf+5h9MMgXXEL20iPkdYXZmtH6meQdQK5Ylqmg1P1JDeeoy3A01UV7KiHQIdlqhRKiIKbgCeyohqbxOSaKyOqKZ9AInWjUqmvgVG1FHJUwOUVE/pinZooJjqzp9iqoA2NVHgSCk84ZgqphpCBiq2SmH1QZOVXIRSma+nsaCFIF2AaO7dktV4Adajcvupot/jtaT7CRqmJHw831MFdaXGGoBWADyu/Dmn4pCMEdYHaJRyXKeaVzrfXZv5BGxG3R7j+UoTZm+ZHwnL1Nk0qV8/CsvYtlaNOlN5gWWqv3+x9O9xm1lb+rxUR+B6yg+mZebuG53oVKZrRrxoj/nwbC4qwExZM9W0Rw2jOQtxIlgrxVZOK44vnKn/H3AqvfCnPlftbmbjciiKA+ZMQ77IfdZngy76zWKNF+cGepQ+vqGL6fQG8nvugNoO6OIkxbThr9lR9SLwLlUtpRIf8jRcaWIAFRIJ2ENipiL11BYgTAOBp4nlgK/2Eo9YCzw9WY4XfMuP1KdEBC2V+ZmcmJgKJRfj7t+V82JhjUwLkf0bNAo6OMEwpZj28c37lEaf8fxKMC1P0nuE9j4wDUV2MDhJm243lwoxBEJ2vUA+2HBN+IYkFWGIlGrdLpP6PstHUUELwCwREthEKj4FjqNREhV9Pn84QRWoKlLhDfDptKIP9XSnDbVSQPfpMLyAlFXUNx0bSULfg4LbR27dkm5TfMg2L0oufJks3csfFX6+e9EX0vwjpnK1RMPt9yICdlTyTAe4nQ14QAb90rs/AslroeA9P2EUapJfA/XfYU+jBGq8toWKsLCBX6VmLZADAM74MjUZkA8fUOHOmbSgomAc/HgPioQfEs+byHKgZOoOHffhUv0ry9pcaE1iVGZPCvD4pINxHwOMSMCukpp0A5/uk8NdAiphTi0JyKM907f9KWAqlC1yQ0+q4i0maXj3Qz863MKQBzLdH37tdTXAMz3rQCWfkH9h0GPBuYe6dbHcNIbP9BigAID/GNH7rLIEBZxk8na+UNTwAD8ku4AX8G8k7pqfYUjnQPkwZ35RCxZeZIG+lqtRo6PK2wuKzgZq3gAQRQzQjfJVYKkLjysV/mWnnORnkHx5lAp/+nXRnByu2R+sLnq4yAfe1vsBrCLH3Lh+h6/ubQGfSDoiqjqOFK+c5sNFxv3Wko4HAa4S0h64FbI3+trH3rDnDXfR5yr3TRL9+A9ovewI+l7KVqhq91ne6ZEJgz6rauofQmhOsypXD51Ps3LV2u56af9vZCN4D9eoBmmG+MwJLy8efsYH96+vcPkE2PmX4+GSsnYGtoaZ1OO+RzZu7YFOGuzD6QOq6cSHHzyrT55Xf8V01viD1hIZ3uaMTvlPoMi/6ATQ+6wPofplTw91IS8I9wkSotRWzo56POLJNKGs9HvBBPcA7M6n5rmZzabnmntCbbeBze4lLDtYbLPeqvNnhyqtl0KJj65V13jUfpbgaLlexyFCcHa2332xPajQYSdp9XJc2Kd6AKcd1YfDR46mLErP0iy9Lklpedn7dOLnvUe1GJGgTjG8yxRaYHUzSefGaG4jF7MF83QwmP3Pz5MDx+rFYNXxkxngfs+8+fK0N52PuIxv8O+prTgYMHQnLSN/dY6DJpMtP/GmVm31WpLmEVa2pyRt8ZysrTYHDakPs9MzJMf2Nqa/m25xpa5LMbL4+dodh6QUmWVKTMPeCPDjVaUiaUEXtcUHRzZL8lS9/F9DfsaxuaoodUwePXPbH6HRGqiDL+ZyJsUnEnj4fZ0oJAcF1/7ju6KB0qnl9pPN55r/84t8X2q9luOKo+G91Fs/s/9Q9pT7NoVgZ2HtYP8dDKgimkEHftSUpsglKs8NBSPtWy7MwikykU6fiDk4/bfAz8BL9K6Thv7x7vRn6q+idydV63bAEr6Ph640E0mlQgJz4+FNlAzLm9TtDBGpStDenaiE0OA3xkrdzZSZzScCRXt3stQStyexNU/xy600Sqc82nZMTXxmepcHy/ow3wVsDJxVTuNS81+aRmGRe8vebjVWcubWY7hS0JW7lmg2mGh89h/YxFDHXWpl/1cmcOEEbVblb2VpV7e5VwcRv0fDp5hKCRIGPkJnLe3HF9UnPOmXE3ctcnvEEsmqWiJDJX8xEWl5iHnlOcrV2/EC82bI3541hcCGkntuvFXNsZXcoTLGuY6Sq2Pi5cw7RijhSQnGppuUC5lQri9eouSON0OV5m+AO4VYRV9UMtRecQSCPoIUDh5PRKhQTGHRjzuoUE5o9AGVVGR6FpBFVXRVJDByBaHpOXga8tHjOUBdL8m85CQ01v9D9TWUqemqLwwEQk0dsf9v4/MPpmpgK3hbIk0AAAAASUVORK5CYII=" alt="Seller's Profile Picture" class="profile-pic">
+            <h1 class="name">ABC</h1>
+            <p class="title">Top Seller</p>
+        </div>
+        <div class="details">
+            <h2>About</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque sit amet accumsan arcu. Nulla facilisi. Nullam vehicula cursus libero, non condimentum velit facilisis sed.</p>
+<br>
+            <h2>Contact</h2>
+            <ul>
+                <li><strong>Name:</strong> Abc</li>
+                <li><strong>Email:</strong> abc@example.com</li>
+                <li><strong>Phone:</strong> +123 456 7890</li>
+                <li><strong>Website:</strong> <a href="https://janedoe.com" target="_blank">abc.com</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

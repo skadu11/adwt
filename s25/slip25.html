@@ -1,0 +1,118 @@
+
+<html>
+<head>
+ <h2 class="form-heading">ENTRY FORM</h2>
+ 
+<style>
+ 
+ .form-heading 
+{
+   
+  font-size: 15pt;
+    
+  color: red;
+  
+  text-align: center;
+}
+ 
+ .form-container
+ {
+   
+    background-color: skyblue;
+    font-size: 15pt;
+    
+  color: red;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  
+ 
+ }
+  
+.submit-button
+ {
+  
+     background-color: grey;
+   
+     color: white;
+ 
+      width:70px;
+ }
+  
+.reset-button 
+{
+   
+   background-color: grey;
+    
+   color: white;
+ 
+    width:70px;
+ }
+
+</style> 
+
+
+</head>
+
+<form class="form-container">
+ 
+
+ 
+
+ <label for="name">Enter Your Name:</label>
+ 
+
+ <input type="text" id="name" name="name"><br><br>
+ 
+
+ <label for="age">Enter Your Age:</label>
+ 
+
+ <input type="text" id="age" name="age"><br><br>
+ 
+ <label for="address">Enter Your Address:</label>
+  
+
+<textarea id="address" name="address"></textarea><br><br>
+
+<label for="sex">Sex:</label>
+		<input type="radio" id="male" name="sex" value="Male">
+		<label for="male">Male</label>
+		<input type="radio" id="female" name="sex" value="Female">
+		<label for="female">Female</label><br><br>
+ 
+
+ <label for="nationality">Select Nationality:</label>
+		<select id="nationality" name="nationality">
+			<option value="">Select Nationality</option>
+			<option value="Afghan">Afghan</option>
+			<option value="Albanian">Albanian</option>
+			<option value="Algerian">Algerian</option>
+			<!-- Add more options here -->
+		</select><br><br>
+
+
+
+<label for="language">Language Known:</label>
+		                                       <input type="checkbox" id="c" name="language" value="C">
+							<label for="c">C</label><br>
+							<input type="checkbox" id="cpp" name="language" value="C++">
+							<label for="cpp">C++</label><br>
+							<input type="checkbox" id="vb" name="language" value="VB">
+							<label for="vb">VB</label><br>
+							<input type="checkbox" id="java" name="language" value="Java">
+							<label for="java">Java</label><br>
+							<input type="checkbox" id="asp" name="language" value="ASP">
+							<label for="asp">ASP</label><br>
+							<input type="checkbox" id="others" name="language" value="Others">
+							<label for="others">Others</label><br><br>
+							
+<label for="password">Enter your Password:</label>
+		<input type="password" id="password" name="password"><br><br>
+					 
+
+ <input type="reset" value="Reset">
+		<input type="submit" value="Submit">
+</form>
+
+</body>
+
+</html>
