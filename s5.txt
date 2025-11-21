@@ -1,0 +1,24 @@
+create table project(pid int primary key,pname varchar(50) not null,ptype varchar(50) not null,duration_months int not null);
+
+
+create table emp(eid int primary key,ename varchar(50) not null );
+
+
+create table emp_project(eid int ,pid int ,primary key(eid ,pid), foreign key(eid) references emp(eid),foreign key (pid) references project(pid));
+
+
+insert into project values(1,'Project A','Development',6),(2,'Project B','Testing',4),(3,'Project C','Design',2),(4,'Project D' ,'Development',5),(5,'Project E','Testing',3);
+
+insert into emp values(101,'Sujal'),(102,'Pallavi'),(103,'Rushi'),(104,'Sai'),(105,'Mansi');
+
+
+ insert into emp_project values(101,1),(102,1),(103,2),(104,3),(105,4),(105,5);
+
+select pname from project where ptype='development';
+
+select pname from project where duration_months > 3;
+
+select count(eid) as num_employee from emp_project where pid=1;
+
+select p.pname from project p JOIN emp_project ep ON p.pid = ep.pid JOIN emp e ON ep.eid = e.eid where e.ename='sujal';
+
